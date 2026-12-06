@@ -7,7 +7,8 @@ VERSION = 1.0.0
 
 # Memory-safety hardening for the release editor.
 QMAKE_CXXFLAGS += -fstack-protector-strong
-QMAKE_LFLAGS += -Wl,-z,relro,-z,now
+unix: QMAKE_LFLAGS += -Wl,-z,relro,-z,now
+win32: QMAKE_LFLAGS += -Wl,--dynamicbase -Wl,--nxcompat -Wl,--high-entropy-va
 
 sanitize {
     QMAKE_CXXFLAGS += -fsanitize=address,undefined -fno-omit-frame-pointer
