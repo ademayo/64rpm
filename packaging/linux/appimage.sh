@@ -78,7 +78,16 @@ chmod +x "$APPDIR/AppRun"
 QMAKE=$(command -v qmake6 || command -v qmake)
 export QMAKE
 export QML_SOURCES_PATHS="$ROOT/app/qml"
-export EXTRA_PLATFORM_PLUGINS="libqwayland.so"
+PLUGIN_DIR=$("$QMAKE" -query QT_INSTALL_PLUGINS)
+WAYLAND_PLUGINS=""
+for plugin in libqwayland.so libqwayland-egl.so libqwayland-generic.so; do
+    if [ -f "$PLUGIN_DIR/platforms/$plugin" ]; then
+        WAYLAND_PLUGINS="${WAYLAND_PLUGINS:+$WAYLAND_PLUGINS;}$plugin"
+    fi
+done
+if [ -n "$WAYLAND_PLUGINS" ]; then
+    export EXTRA_PLATFORM_PLUGINS="$WAYLAND_PLUGINS"
+fi
 export PATH="$TOOLS:$PATH"
 export APPIMAGE_EXTRACT_AND_RUN=1
 export NO_STRIP=1
