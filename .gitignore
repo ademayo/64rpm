@@ -17,3 +17,5 @@ examples/test-release/audio/
 examples/test-release/art/
 examples/test-release/notes/
 app/build-sanitize/
+
+aqtinstall.log

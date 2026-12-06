@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=64RPM
+GenericName=N64 Release Builder
+Comment=Build self-contained N64 release ROMs
+Exec=rpm64-editor
+Icon=64rpm
+Categories=AudioVideo;Audio;Development;
+Terminal=false
+StartupWMClass=64RPM

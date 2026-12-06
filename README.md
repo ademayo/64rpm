@@ -19,10 +19,11 @@ albums, and compilations.
 - Plugin ABI v1 for C app plugins and visualizer plugins. Demo plugins: Dodge
   (save-backed minigame) and Orbit (reactive visualizer).
 - `.rpm64` project bundles, embedded audio tags, and a per-user genre database.
-- Linux and Windows bundles, plus CI workflows for both and for the demo ROM.
+- Linux AppImages for x86_64 and aarch64, Linux directory bundles, and a Windows
+  installer plus portable bundle. CI builds all of them and the demo ROM.
 
-Status: 1.0.0. Linux and Windows bundles and CI workflows are in place. AppImage
-packaging is deferred until the linuxdeploy strip issue is resolved.
+Status: 1.0.0. Linux AppImages for x86_64 and aarch64, Linux/Windows bundles, and
+the Windows installer are produced by CI.
 
 ## Build and run
 

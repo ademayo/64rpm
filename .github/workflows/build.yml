@@ -48,10 +48,58 @@ jobs:
       - name: Bundle
         shell: pwsh
         run: packaging/windows/bundle.ps1
+      - name: Install Inno Setup
+        shell: pwsh
+        run: choco install innosetup -y --no-progress
+      - name: Build Windows installer
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          & $iscc "/DMyAppVersion=1.0.0" "packaging\windows\installer.iss"
       - uses: actions/upload-artifact@v4
         with:
           name: 64rpm-windows
-          path: dist/windows-x86_64
+          path: |
+            dist/windows-x86_64
+            dist/*-setup.exe
+
+  appimage:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arch: linux_gcc_64
+            artifact: x86_64
+          - runner: ubuntu-24.04-arm
+            arch: linux_gcc_arm64
+            artifact: aarch64
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.8.3'
+          arch: ${{ matrix.arch }}
+          cache: true
+      - name: Install Qt runtime deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgl1-mesa-dev libxkbcommon-x11-0 libxcb-cursor0 \
+            libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-randr0 \
+            libxcb-render-util0 libxcb-shape0 libxcb-xinerama0 libxcb-xkb1
+      - name: Build editor
+        run: |
+          mkdir -p app/build
+          cd app/build
+          qmake ../64rpm.pro
+          make -j"$(nproc)"
+      - name: Build AppImage
+        run: packaging/linux/appimage.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 64rpm-appimage-${{ matrix.artifact }}
+          path: dist/*.AppImage
 
   rom:
     runs-on: ubuntu-24.04

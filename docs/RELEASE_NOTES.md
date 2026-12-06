@@ -21,8 +21,8 @@ self-contained N64 ROM. This is the first release-ready cut.
 - Audio defaults to 48 kHz mono Opus. Mono keeps the ROM and CPU budget in
   headroom. Remove `--wav-mono` in `runtime/Makefile` for stereo releases.
 - Built-in bars, wave, and rings visualizers plus the plugin ABI.
-- Linux and Windows directory bundles, plus CI builds for both and for the demo
-  ROM.
+- Linux AppImages for x86_64 and aarch64, Linux and Windows directory bundles,
+  a Windows installer, and CI builds for all of them plus the demo ROM.
 - `.rpm64` project bundles, embedded tags, and the per-user genre database.
 
 ## Requirements
@@ -38,8 +38,10 @@ self-contained N64 ROM. This is the first release-ready cut.
 - No pause or seek in the player. B returns to the track list; L/R changes
   tracks.
 - Plugins are not sandboxed. Only build trusted source.
-- AppImage packaging is deferred while the linuxdeploy strip issue is open.
-  Use the directory bundle.
+- AppImage builds use linuxdeploy with `NO_STRIP=1`; the non-SQLite Qt SQL
+  drivers are excluded because they have optional host dependencies.
+- The Windows installer is built with Inno Setup and installs the portable
+  bundle. The portable zip remains available without installing.
 - The storage meter is an estimate. The actual ROM size appears in the build
   log.
 - Frame rate has not been benchmarked on hardware. Ares reports emulator
@@ -48,10 +50,13 @@ self-contained N64 ROM. This is the first release-ready cut.
 
 ## Artifacts
 
+- `dist/64rpm-1.0.0-x86_64.AppImage`: Linux x86_64 AppImage.
+- `dist/64rpm-1.0.0-aarch64.AppImage`: Linux ARM64 AppImage.
 - `dist/linux-x86_64/`: portable Linux directory bundle.
-- `dist/64rpm-1.0.0-linux-x86_64.tar.gz`: same bundle, archived.
-- `dist/64rpm-1.0.0-linux-x86_64.tar.gz.sha256`: checksum.
-- CI publishes the Windows bundle and the demo ROM.
+- `dist/64rpm-1.0.0-windows-x86_64-setup.exe`: Windows installer.
+- `dist/windows-x86_64/`: portable Windows bundle.
+- `dist/64rpm-demo-1.0.0.z64`: demo ROM.
+- `SHA256SUMS.txt`: checksums for release assets.
 
 ## Verification
 

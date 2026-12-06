@@ -5,15 +5,35 @@ with Qt 6 Quick/QML, the runtime uses libdragon, and builds run inside Docker.
 
 ## Install
 
-Linux bundle:
+Release artifacts:
+
+- `64rpm-1.0.0-x86_64.AppImage` for Linux x86_64.
+- `64rpm-1.0.0-aarch64.AppImage` for Linux ARM64.
+- `64rpm-1.0.0-windows-x86_64-setup.exe` for Windows.
+- Portable Linux and Windows bundles as an alternative.
+
+AppImages carry their own Qt runtime. Mark the file executable and run it:
+
+```sh
+chmod +x 64rpm-1.0.0-x86_64.AppImage
+./64rpm-1.0.0-x86_64.AppImage
+```
+
+For local builds:
 
 ```sh
 make app
+packaging/linux/appimage.sh
+```
+
+Linux directory bundle:
+
+```sh
 packaging/linux/bundle.sh
 ./dist/linux-x86_64/run.sh
 ```
 
-Windows bundle (from an MSYS2/MinGW Qt shell):
+Windows portable bundle (from an MSYS2/MinGW Qt shell):
 
 ```powershell
 qmake app\64rpm.pro
@@ -21,8 +41,9 @@ mingw32-make -j
 packaging\windows\bundle.ps1
 ```
 
-You need Docker and a Qt 6 runtime. Install `ffmpeg` and `ffplay` for non-WAV
-imports and audio preview. See `docs/PACKAGING.md` for bundle details.
+You need Docker for ROM builds. Install `ffmpeg` and `ffplay` for non-WAV
+imports and audio preview. See `docs/PACKAGING.md` for bundle and installer
+details.
 
 ## First run
 

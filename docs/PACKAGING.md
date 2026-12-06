@@ -24,9 +24,19 @@ target machine needs a Qt 6 runtime, Docker, and optionally ffmpeg.
 
 CI uploads this directory as the `64rpm-linux` artifact.
 
-AppImage packaging was attempted with linuxdeploy. Its bundled `strip` rejected
-current distro libraries, so AppImage is deferred. Use the directory bundle, or
-add a linuxdeploy step with a matching toolchain.
+## AppImage
+
+```sh
+make app
+packaging/linux/appimage.sh
+```
+
+Output: `dist/64rpm-1.0.0-<arch>.AppImage`. CI builds `x86_64` and `aarch64` on
+matching GitHub runners. The script downloads pinned linuxdeploy and
+appimagetool tools for the host architecture, bundles Qt with the Qt plugin,
+and skips the non-SQLite SQL drivers that have optional host dependencies.
+`NO_STRIP=1` avoids the distro strip incompatibility; `APPIMAGE_EXTRACT_AND_RUN=1`
+removes the FUSE requirement while building.
 
 ## Windows
 
@@ -41,16 +51,26 @@ packaging\windows\bundle.ps1
 ```
 
 The script runs `windeployqt` and copies the engine. Output:
-`dist\windows-x86_64\`. Zip that folder.
+`dist\windows-x86_64\`. Zip that folder for the portable bundle.
 
-CI builds the same bundle on `windows-2022` and uploads `64rpm-windows`.
+The Windows job also builds an Inno Setup installer:
+
+```powershell
+choco install innosetup -y
+& "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" `
+  "/DMyAppVersion=1.0.0" "packaging\windows\installer.iss"
+```
+
+Output: `dist\64rpm-1.0.0-windows-x86_64-setup.exe`. CI uploads the bundle and
+installer as `64rpm-windows`.
 
 ## CI
 
 `.github/workflows/build.yml`:
 
-- Linux: Qt 6.8.3, build, bundle, upload.
-- Windows: Qt 6.8.3 MinGW, build, windeployqt, upload.
+- Linux: Qt 6.8.3, build, directory bundle, upload.
+- AppImage: x86_64 and aarch64 runners, build, linuxdeploy Qt bundle, upload.
+- Windows: Qt 6.8.3 MinGW, build, windeployqt, Inno Setup installer, upload.
 - ROM: build the pinned Docker image and the demo release, upload the `.z64`.
 
 ## Requirements on target machines
