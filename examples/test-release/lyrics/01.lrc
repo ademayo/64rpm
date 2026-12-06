@@ -1,0 +1,8 @@
+[00:00.00] Test pattern
+[00:03.00] One ROM, one release
+[00:06.00] Spectrum precomputed at build time
+[00:09.00] Visuals read it back by playback position
+[00:12.00] No runtime FFT
+[00:15.00] Opus audio streams from the cartridge
+[00:18.00] This is the M1 smoke test
+[00:21.00] Built with libdragon

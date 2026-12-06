@@ -1,0 +1,20 @@
+<RCC>
+    <qresource prefix="/">
+        <file>qml/Main.qml</file>
+        <file>qml/ReleasePage.qml</file>
+        <file>qml/TracksPage.qml</file>
+        <file>qml/NotesPage.qml</file>
+        <file>qml/ExtrasPage.qml</file>
+        <file>qml/BuildPage.qml</file>
+        <file>qml/Theme.qml</file>
+        <file>qml/qmldir</file>
+        <file>qml/components/Field.qml</file>
+        <file>qml/components/GenreField.qml</file>
+        <file>qml/components/InlineField.qml</file>
+        <file>qml/components/TextAreaField.qml</file>
+        <file>qml/components/ColorField.qml</file>
+        <file>qml/components/SecondaryButton.qml</file>
+        <file>qml/components/SegmentButton.qml</file>
+        <file>qml/components/AccentButton.qml</file>
+    </qresource>
+</RCC>

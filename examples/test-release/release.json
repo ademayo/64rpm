@@ -1,0 +1,85 @@
+{
+    "artwork": {
+        "cover": "art/cover.png"
+    },
+    "build": {
+        "region": "ntsc",
+        "resolution": "640x480",
+        "romName": "TestPattern"
+    },
+    "extras": [
+        {
+            "assets": [
+                "notes/01.png"
+            ],
+            "icon": "notes/02.png",
+            "id": "dodge",
+            "source": "extras/dodge.c",
+            "title": "Dodge",
+            "type": "app"
+        },
+        {
+            "icon": "notes/01.png",
+            "id": "orbit",
+            "source": "extras/orbit.c",
+            "title": "Orbit",
+            "type": "visual"
+        }
+    ],
+    "kind": "single",
+    "metadata": {
+        "artist": "64RPM",
+        "credits": [
+            {
+                "name": "64RPM",
+                "role": "Music"
+            },
+            {
+                "name": "libdragon",
+                "role": "Runtime"
+            }
+        ],
+        "description": "64RPM demo release.",
+        "explicit": false,
+        "genre": "test",
+        "title": "Test Pattern",
+        "year": 2026
+    },
+    "notes": [
+        {
+            "image": "notes/01.png",
+            "text": "One release, one cartridge.\n\nMusic, artwork, lyrics and liner notes live inside the ROM.",
+            "title": "Side A"
+        },
+        {
+            "image": "notes/02.png",
+            "text": "Built with libdragon.\n\nAudio is Opus in wav64. The spectrum is precomputed at build time.",
+            "title": "Side B"
+        }
+    ],
+    "theme": {
+        "accent": "#f83830",
+        "bg": "#07050d",
+        "fg": "#f0e9dc"
+    },
+    "tracks": [
+        {
+            "audio": "audio/01.wav",
+            "lyrics": "lyrics/01.lrc",
+            "title": "Test Pattern",
+            "visualizer": {
+                "palette": [
+                    "#f83830",
+                    "#0880f8"
+                ],
+                "params": {
+                    "sensitivity": 1,
+                    "smoothing": 0.8
+                },
+                "plugin": "orbit",
+                "preset": "bars"
+            }
+        }
+    ],
+    "version": 1
+}

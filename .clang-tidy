@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+Checks: >
+  -*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  clang-analyzer-*,
+  performance-*,
+  -performance-enum-size,
+  modernize-use-nullptr,
+  modernize-use-override,
+  modernize-use-equals-default
+WarningsAsErrors: '*'
+HeaderFilterRegex: '.*/app/src/.*'
+FormatStyle: file

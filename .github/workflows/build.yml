@@ -1,0 +1,70 @@
+name: build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.8.3'
+          cache: true
+      - name: Install Qt runtime deps
+        run: sudo apt-get update && sudo apt-get install -y libgl1-mesa-dev
+      - name: Build editor
+        run: |
+          mkdir -p app/build
+          cd app/build
+          qmake ../64rpm.pro
+          make -j"$(nproc)"
+      - name: Bundle
+        run: packaging/linux/bundle.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 64rpm-linux
+          path: dist/linux-x86_64
+
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.8.3'
+          arch: win64_mingw
+          tools: mingw
+          cache: true
+      - name: Build editor
+        shell: cmd
+        run: |
+          mkdir app\build
+          cd app\build
+          qmake ..\64rpm.pro
+          mingw32-make -j%NUMBER_OF_PROCESSORS%
+      - name: Bundle
+        shell: pwsh
+        run: packaging/windows/bundle.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 64rpm-windows
+          path: dist/windows-x86_64
+
+  rom:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build builder image
+        run: docker build -t rpm64-builder docker
+      - name: Build demo ROM
+        run: |
+          docker run --rm --user "$(id -u):$(id -g)" \
+            -v "$PWD":/work -v "$PWD/examples/test-release":/project \
+            -w /work/runtime rpm64-builder make PROJECT=/project
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 64rpm-demo-rom
+          path: runtime/rpm64.z64
