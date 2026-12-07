@@ -21,6 +21,10 @@ New-Item -ItemType Directory -Force -Path `
 
 Copy-Item $Exe $Out
 Copy-Item "$Root\LICENSE" $Out
+Copy-Item -Recurse "$Root\packaging\licenses" $Out
+if (-not (Test-Path (Join-Path $Out "licenses\THIRD-PARTY-NOTICES.txt"))) {
+    throw "licenses directory missing from bundle"
+}
 Copy-Item "$Root\runtime\Makefile" "$Engine\runtime\"
 Copy-Item "$Root\runtime\src\main.c", "$Root\runtime\src\release.h" "$Engine\runtime\src\"
 Copy-Item "$Root\runtime\include\rpm64.h" "$Engine\runtime\include\"

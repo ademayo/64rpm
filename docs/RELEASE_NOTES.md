@@ -55,8 +55,11 @@ self-contained N64 ROM. This is the first release-ready cut.
 - `dist/linux-x86_64/`: portable Linux directory bundle.
 - `dist/64rpm-1.0.0-windows-x86_64-setup.exe`: Windows installer.
 - `dist/windows-x86_64/`: portable Windows bundle.
-- `dist/64rpm-demo-1.0.0.z64`: demo ROM.
+- `dist/64rpm-demo-1.0.0.z64`: demo ROM, shipped with `licenses/`.
 - `SHA256SUMS.txt`: checksums for release assets.
+
+All bundles and the demo ROM include `licenses/` with the Qt and third-party
+notices. Run `scripts/license-check.sh` to verify the license tree.
 
 ## Verification
 

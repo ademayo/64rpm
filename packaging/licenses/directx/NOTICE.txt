@@ -1,0 +1,9 @@
+Microsoft DirectX redistributable
+
+If the Windows bundle includes d3dcompiler_47.dll, it is redistributed under
+the Microsoft DirectX End-User Runtime terms. See:
+
+  https://www.microsoft.com/en-us/download/details.aspx?id=35
+
+The file is not modified. Do not redistribute it separately from the
+application.

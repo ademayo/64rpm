@@ -67,6 +67,7 @@ cp "$ROOT/docs/PLUGIN_ABI.md" "$ROOT/docs/USER_GUIDE.md" "$ROOT/docs/PACKAGING.m
 cp "$ROOT/packaging/64rpm.desktop" "$APPDIR/usr/share/applications/64rpm.desktop"
 cp "$ROOT/packaging/64rpm.png" "$APPDIR/usr/share/icons/hicolor/512x512/apps/64rpm.png"
 cp "$ROOT/LICENSE" "$APPDIR/usr/share/doc/64rpm/LICENSE"
+cp -r "$ROOT/packaging/licenses" "$APPDIR/usr/share/doc/64rpm/"
 
 cat > "$APPDIR/AppRun" <<'EOF'
 #!/bin/sh
@@ -105,6 +106,14 @@ export NO_STRIP=1
     --exclude-library=libqsqlpsql.so \
     --exclude-library=libqsqlodbc.so \
     --exclude-library=libqsqlmimer.so
+
+# linuxdeploy-plugin-qt skips the Wayland client buffer integrations, so the
+# bundled Qt cannot create a surface on Wayland and dies during GL setup.
+if [ -d "$PLUGIN_DIR/wayland-graphics-integration-client" ]; then
+    mkdir -p "$APPDIR/usr/plugins/wayland-graphics-integration-client"
+    cp "$PLUGIN_DIR"/wayland-graphics-integration-client/*.so \
+       "$APPDIR/usr/plugins/wayland-graphics-integration-client/"
+fi
 
 ARCH="$ARCH" "$TOOLS/appimagetool-$ARCH.AppImage" "$APPDIR" "$OUT"
 echo "wrote $OUT"

@@ -26,6 +26,7 @@ cp "$ROOT/docker/Dockerfile" "$ENGINE/docker/"
 cp "$ROOT/docs/PLUGIN_ABI.md" "$ROOT/docs/USER_GUIDE.md" "$ROOT/docs/PACKAGING.md" \
    "$ROOT/docs/BUILDING.md" "$ROOT/docs/PLAN.md" "$ROOT/docs/RELEASE_NOTES.md" "$ENGINE/docs/"
 cp "$ROOT/LICENSE" "$OUT/"
+cp -r "$ROOT/packaging/licenses" "$OUT/"
 
 cat > "$OUT/run.sh" <<'EOF'
 #!/bin/sh

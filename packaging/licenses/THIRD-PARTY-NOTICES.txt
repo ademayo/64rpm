@@ -1,0 +1,96 @@
+Third-party software notices
+============================
+
+The releases may bundle third-party libraries alongside the application. Each
+entry below names the license and the upstream source. Full license texts are
+in the licenses/third-party/<package>/ directories. The corresponding source
+for each library is available from its upstream project at the listed version.
+
+Versions reflect the Linux x86_64 AppImage built from the current release
+environment. Other builds may ship slightly different versions.
+
+Linux bundles
+-------------
+- brotli 1.2.1-1 - MIT - https://github.com/google/brotli
+- bzip2 1.0.8-6 - BSD - https://sourceware.org/bzip2/
+- curl 8.23.0-2 - curl - https://curl.se/
+- dbus 1.16.4-1 - AFL-2.1 OR GPL-2.0-or-later - https://www.freedesktop.org/wiki/Software/dbus/
+- double-conversion 3.4.0-1 - BSD-3-Clause - https://github.com/google/double-conversion
+- duktape 2.7.0-7 - MIT - https://duktape.org/
+- glib2 2.90.2-1 - LGPL-2.1-or-later - https://gitlab.gnome.org/GNOME/glib
+- graphite 1:1.3.15-1 - LGPL-2.1-or-later OR MPL-2.0 OR GPL-2.0-or-later - https://graphite.sil.org/
+- icu 78.3-1 - LicenseRef-Unicode-3.0  BSD-2-Clause  BSD-3-Clause  NAIST-2003 - https://icu.unicode.org
+- keyutils 1.6.3-4 - GPL-2.0-or-later  LGPL-2.1-or-later - https://www.kernel.org/
+- krb5 1.22.2-2 - custom - https://web.mit.edu/kerberos/
+- libb2 0.98.1-3 - CC0-1.0 - https://blake2.net/
+- libcap 2.78-1 - BSD-3-Clause OR GPL-2.0-only - https://sites.google.com/site/fullycapable/
+- libelogind 257.16-1 - LGPL-2.1-only - https://github.com/elogind/elogind
+- libffi 3.8.3-1 - MIT - https://sourceware.org/libffi/
+- libgomp 16.2.1+r23+gd564253eb6c8-1 - GPL-3.0-or-later WITH GCC-exception-3.1  GFDL-1.3-or-later - https://gcc.gnu.org
+- libidn2 2.3.8-1 - GPL2  LGPL3 - https://www.gnu.org/software/libidn/#libidn2
+- libjpeg-turbo 3.2.1-1 - BSD-3-Clause  IJG - https://libjpeg-turbo.org/
+- libnghttp2 1.71.0-1 - MIT - https://nghttp2.org/
+- libnghttp3 1.19.0-1 - MIT - https://github.com/ngtcp2/nghttp3
+- libngtcp2 1.26.0-2 - MIT - https://github.com/ngtcp2/ngtcp2
+- libpng 1.6.59-1 - libpng-2.0 - http://www.libpng.org/pub/png/libpng.html
+- libproxy 0.5.12-1 - LGPL-2.1-or-later - https://libproxy.github.io/libproxy/
+- libpsl 0.21.5-2 - MIT - https://github.com/rockdaboot/libpsl
+- libssh2 1.11.1-8 - BSD-3-Clause - https://www.libssh2.org/
+- libunistring 1.5-1 - GPL-2.0-or-later  LGPL-3.0-or-later - https://www.gnu.org/software/libunistring/
+- liburing 2.15-1 - GPL-2.0-only WITH Linux-syscall-note OR MIT  LGPL-2.0-or-later  MIT - https://github.com/axboe/liburing
+- libxau 1.0.12-1 - MIT-open-group - https://xorg.freedesktop.org/
+- libxcb 1.17.0-1 - X11 - https://gitlab.freedesktop.org/xorg/lib/libxcb
+- libxdmcp 1.1.5-2 - MIT-open-group - https://gitlab.freedesktop.org/xorg/lib/libxdmcp
+- libxkbcommon 1.13.2-1 - MIT - https://xkbcommon.org/
+- libxkbcommon-x11 1.13.2-1 - MIT - https://xkbcommon.org/
+- md4c 0.6.0-2 - MIT - https://github.com/mity/md4c
+- openssl 4.1.1-1 - Apache-2.0 - https://www.openssl.org
+- pcre2 10.49-1 - BSD-2-Clause  BSD-3-Clause WITH PCRE2-exception - https://github.com/PCRE2Project/pcre2
+- sqlite 3.54.1-1 - LicenseRef-Sqlite - https://www.sqlite.org/
+- util-linux-libs 2.42.4-1 - BSD-2-Clause  BSD-3-Clause  BSD-4-Clause-UC  GPL-2.0-only  GPL-2.0-or-later  GPL-3.0-or-later  ISC  LGPL-2.1-or-later  LicenseRef-PublicDomain - https://github.com/util-linux/util-linux
+- wayland 1.26.0-1 - MIT - https://wayland.freedesktop.org/
+- xcb-util 0.4.1-2 - X11-distribute-modifications-variant - https://xcb.freedesktop.org
+- xcb-util-cursor 0.1.6-1 - MIT - https://cgit.freedesktop.org/xcb/util-cursor
+- xcb-util-image 0.4.1-3 - X11-distribute-modifications-variant - https://xcb.freedesktop.org
+- xcb-util-keysyms 0.4.1-5 - X11-distribute-modifications-variant - https://xcb.freedesktop.org
+- xcb-util-renderutil 0.3.10-2 - X11-distribute-modifications-variant  HPND-sell-variant - https://xcb.freedesktop.org
+- xcb-util-wm 0.4.2-2 - X11-distribute-modifications-variant - https://xcb.freedesktop.org
+- zstd 1.6.0-1 - BSD-3-Clause  GPL-2.0-only - https://facebook.github.io/zstd/
+
+Windows bundle
+--------------
+- Qt 6 (see QT-NOTICE.txt); Qt's internal third-party notices are in qt/
+- zlib, bundled inside Qt (third-party/zlib/)
+- MinGW-w64 runtime: libgcc_s_seh-1.dll, libstdc++-6.dll,
+  libwinpthread-1.dll (third-party/mingw-w64-runtime/). Includes the GCC
+  runtime library exception, the GPLv3 text, and the MinGW-w64 runtime and
+  header licenses.
+- Mesa llvmpipe, if windeployqt ships opengl32sw.dll (third-party/mesa/).
+- ANGLE, if the Qt build ships libEGL.dll/libGLESv2.dll (third-party/angle/).
+- Microsoft d3dcompiler_47.dll, if windeployqt ships it
+  (third-party/directx/NOTICE.txt).
+- ICU and other Qt private dependencies, if present in the Qt build
+  (third-party/icu/).
+
+Demo ROM
+--------
+- Fira Sans, SIL Open Font License 1.1 (fira-sans/LICENSE.txt).
+- libdragon, public domain / Unlicense (libdragon/LICENSE.md). Licenses for the
+  third-party components bundled inside libdragon are in libdragon/README.txt.
+- Opus decoder code bundled by libdragon, BSD-3-Clause (opus/LICENSE).
+- The ROM artifact includes this licenses/ directory next to the ROM.
+
+AppImage runtime
+----------------
+- The AppImage runtime (type 2) is MIT licensed
+  (appimage-runtime/LICENSE).
+
+Notes
+-----
+- Qt is used under LGPLv3; see QT-NOTICE.txt for the source offer and how to
+  replace the Qt libraries.
+- LGPL-licensed libraries are shipped as separate shared libraries. The
+  AppImage can be unpacked with --appimage-extract so they can be replaced.
+- The license texts are copied from the build distribution packages. If a
+  package had no installed text, the canonical SPDX text for its declared
+  license is used.

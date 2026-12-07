@@ -71,7 +71,22 @@ installer as `64rpm-windows`.
 - Linux: Qt 6.8.3, build, directory bundle, upload.
 - AppImage: x86_64 and aarch64 runners, build, linuxdeploy Qt bundle, upload.
 - Windows: Qt 6.8.3 MinGW, build, windeployqt, Inno Setup installer, upload.
-- ROM: build the pinned Docker image and the demo release, upload the `.z64`.
+- ROM: build the pinned Docker image and the demo release, upload the `.z64`
+  plus the `licenses/` directory as one artifact.
+
+## Licensing
+
+Qt 6 is licensed under LGPLv3. The app links Qt dynamically; all bundles ship
+`packaging/licenses/` (AppImage and Linux bundle: `share/doc/64rpm/licenses/`,
+Windows: `licenses/`). It contains the Qt notice, the LGPLv3 text, Qt's own
+third-party notices (`qt/`), and the third-party notices with license texts for
+every bundled library. The demo ROM artifact ships the same directory next to
+the ROM.
+
+Run `scripts/license-check.sh` after packaging; CI runs it for Linux and
+AppImage builds. Do not static-link Qt or bundle plugins without their license
+texts. The notices explain how users can replace the Qt libraries, which LGPLv3
+requires.
 
 ## Requirements on target machines
 

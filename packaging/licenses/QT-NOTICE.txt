@@ -1,0 +1,29 @@
+Third-party software notices
+
+Qt 6
+
+This application dynamically links against Qt 6, used under the GNU Lesser
+General Public License, version 3 (LGPLv3).
+
+Copyright (C) The Qt Company Ltd and other contributors.
+Qt is a trademark of The Qt Company Ltd.
+
+The full LGPLv3 text is in licenses/LGPL-3.0-only.txt next to this file.
+
+Qt source code for the version shipped:
+
+  6.8.3:  https://download.qt.io/official_releases/qt/6.8/6.8.3/single/
+  6.12.x: https://download.qt.io/official_releases/qt/6.12/
+
+This application does not modify Qt. Qt is shipped as separate shared
+libraries and can be replaced with a compatible build of the same
+major.minor version:
+
+  - Windows: replace the Qt6*.dll files next to rpm64-editor.exe.
+  - Portable Linux bundle: replace the files in the Qt runtime directories.
+  - AppImage: run ./64rpm-1.0.0-x86_64.AppImage --appimage-extract, replace the
+    libraries under squashfs-root/usr/lib, then repack with appimagetool.
+
+Other bundled third-party libraries are listed in
+THIRD-PARTY-NOTICES.txt, with their license texts in third-party/. Qt's own
+license texts and notices for code bundled inside Qt are in qt/.

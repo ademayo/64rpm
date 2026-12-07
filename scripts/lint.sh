@@ -75,4 +75,8 @@ else
     echo "python syntax: skipped (not installed)"
 fi
 
+if ! ./scripts/license-check.sh; then
+    status=1
+fi
+
 exit $status
