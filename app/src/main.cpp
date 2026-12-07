@@ -5,11 +5,27 @@
 #include <QQuickStyle>
 
 #include <cstdio>
+#include <clocale>
+#include <cstring>
+
+#if defined(Q_OS_UNIX)
+#include <langinfo.h>
+#endif
 
 #include "backend.h"
 
 int main(int argc, char *argv[])
 {
+#if defined(Q_OS_UNIX)
+    // Qt requires a UTF-8 locale and switches to C.UTF-8 itself when it sees
+    // another charset. Do that before Qt starts so it does not warn.
+    std::setlocale(LC_ALL, "");
+    const char *codeset = nl_langinfo(CODESET);
+    if (codeset && std::strcmp(codeset, "UTF-8") != 0 && std::strcmp(codeset, "utf8") != 0
+        && std::setlocale(LC_ALL, "C.UTF-8")) {
+        qputenv("LC_ALL", "C.UTF-8");
+    }
+#endif
     QGuiApplication app(argc, argv);
     QCoreApplication::setOrganizationName(QStringLiteral("64RPM"));
     QCoreApplication::setApplicationName(QStringLiteral("64RPM Editor"));
