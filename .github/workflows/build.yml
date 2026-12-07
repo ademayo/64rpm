@@ -23,6 +23,8 @@ jobs:
           make -j"$(nproc)"
       - name: Bundle
         run: packaging/linux/bundle.sh
+      - name: License check
+        run: ./scripts/license-check.sh
       - uses: actions/upload-artifact@v4
         with:
           name: 64rpm-linux
@@ -32,11 +34,16 @@ jobs:
     runs-on: windows-2022
     steps:
       - uses: actions/checkout@v4
+      # aqtinstall deps have no cp315 Windows wheels; pin a version that has them.
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14'
       - uses: jurplel/install-qt-action@v4
         with:
           version: '6.8.3'
           arch: win64_mingw
           tools: 'tools_mingw1310'
+          setup-python: false
           cache: true
       - name: Build editor
         shell: cmd
@@ -96,6 +103,8 @@ jobs:
           make -j"$(nproc)"
       - name: Build AppImage
         run: packaging/linux/appimage.sh
+      - name: License check
+        run: ./scripts/license-check.sh
       - uses: actions/upload-artifact@v4
         with:
           name: 64rpm-appimage-${{ matrix.artifact }}
@@ -112,7 +121,12 @@ jobs:
           docker run --rm --user "$(id -u):$(id -g)" \
             -v "$PWD":/work -v "$PWD/examples/test-release":/project \
             -w /work/runtime rpm64-builder make PROJECT=/project
+      - name: Collect demo ROM and licenses
+        run: |
+          mkdir -p dist/demo
+          cp runtime/rpm64.z64 dist/demo/64rpm-demo-1.0.0.z64
+          cp -r packaging/licenses dist/demo/
       - uses: actions/upload-artifact@v4
         with:
           name: 64rpm-demo-rom
-          path: runtime/rpm64.z64
+          path: dist/demo
