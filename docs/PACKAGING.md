@@ -31,7 +31,7 @@ make app
 packaging/linux/appimage.sh
 ```
 
-Output: `dist/64rpm-1.0.0-<arch>.AppImage`. CI builds `x86_64` and `aarch64` on
+Output: `dist/64rpm-1.0.1-<arch>.AppImage`. CI builds `x86_64` and `aarch64` on
 matching GitHub runners. The script downloads pinned linuxdeploy and
 appimagetool tools for the host architecture, bundles Qt with the Qt plugin,
 and skips the non-SQLite SQL drivers that have optional host dependencies.
@@ -58,10 +58,10 @@ The Windows job also builds an Inno Setup installer:
 ```powershell
 choco install innosetup -y
 & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" `
-  "/DMyAppVersion=1.0.0" "packaging\windows\installer.iss"
+  "/DMyAppVersion=1.0.1" "packaging\windows\installer.iss"
 ```
 
-Output: `dist\64rpm-1.0.0-windows-x86_64-setup.exe`. CI uploads the bundle and
+Output: `dist\64rpm-1.0.1-windows-x86_64-setup.exe`. CI uploads the bundle and
 installer as `64rpm-windows`.
 
 ## CI

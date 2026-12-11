@@ -4,7 +4,7 @@
 music and artwork into a self-contained N64 ROM: a single, EP, album, or
 compilation.
 
-Status: 1.0.0. M1 through M5 are implemented. Linux AppImages, Linux/Windows
+Status: 1.0.1. M1 through M5 are implemented. Linux AppImages, Linux/Windows
 bundles, and the Windows installer are produced by CI.
 
 ## 1. Product

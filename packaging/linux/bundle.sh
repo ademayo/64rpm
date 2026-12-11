@@ -36,7 +36,7 @@ EOF
 chmod +x "$OUT/run.sh" "$OUT/bin/rpm64-editor"
 
 cat > "$OUT/README.txt" <<'EOF'
-64RPM 1.0.0 portable Linux bundle
+64RPM 1.0.1 portable Linux bundle
 
 Requirements:
   - Qt 6 runtime (Quick, Quick Controls 2, SQL with the SQLite driver)

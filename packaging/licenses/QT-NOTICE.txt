@@ -21,7 +21,7 @@ major.minor version:
 
   - Windows: replace the Qt6*.dll files next to rpm64-editor.exe.
   - Portable Linux bundle: replace the files in the Qt runtime directories.
-  - AppImage: run ./64rpm-1.0.0-x86_64.AppImage --appimage-extract, replace the
+  - AppImage: run ./64rpm-1.0.1-x86_64.AppImage --appimage-extract, replace the
     libraries under squashfs-root/usr/lib, then repack with appimagetool.
 
 Other bundled third-party libraries are listed in

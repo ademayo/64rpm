@@ -1,4 +1,18 @@
-# 64RPM 1.0.0
+# 64RPM 1.0.1
+
+Release date: 2026-12-10.
+
+## Changes in 1.0.1
+
+- Fix Add Files importing nothing in builds made with Qt 6.8: their quick
+  dialogs hand each selected URL to C++ nested in an extra QVariant.
+- Import Opus, M4A/AAC, AIFF, WMA, and other ffmpeg formats, and match file
+  extensions case-insensitively for both file and folder selection.
+- Decode 24-bit and float WAV to 16-bit 48 kHz PCM so the packer can analyze
+  them.
+- Apply the same URL unwrapping to plugin asset import.
+
+## 1.0.0
 
 Release date: 2026-12-06.
 
@@ -50,12 +64,12 @@ self-contained N64 ROM. This is the first release-ready cut.
 
 ## Artifacts
 
-- `dist/64rpm-1.0.0-x86_64.AppImage`: Linux x86_64 AppImage.
-- `dist/64rpm-1.0.0-aarch64.AppImage`: Linux ARM64 AppImage.
+- `dist/64rpm-1.0.1-x86_64.AppImage`: Linux x86_64 AppImage.
+- `dist/64rpm-1.0.1-aarch64.AppImage`: Linux ARM64 AppImage.
 - `dist/linux-x86_64/`: portable Linux directory bundle.
-- `dist/64rpm-1.0.0-windows-x86_64-setup.exe`: Windows installer.
+- `dist/64rpm-1.0.1-windows-x86_64-setup.exe`: Windows installer.
 - `dist/windows-x86_64/`: portable Windows bundle.
-- `dist/64rpm-demo-1.0.0.z64`: demo ROM, shipped with `licenses/`.
+- `dist/64rpm-demo-1.0.1.z64`: demo ROM, shipped with `licenses/`.
 - `SHA256SUMS.txt`: checksums for release assets.
 
 All bundles and the demo ROM include `licenses/` with the Qt and third-party

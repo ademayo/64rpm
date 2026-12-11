@@ -3,7 +3,7 @@ QT += quick quickcontrols2 sql
 CONFIG += c++20 warn_on
 TEMPLATE = app
 TARGET = rpm64-editor
-VERSION = 1.0.0
+VERSION = 1.0.1
 
 # Memory-safety hardening for the release editor.
 QMAKE_CXXFLAGS += -fstack-protector-strong

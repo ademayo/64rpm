@@ -4,7 +4,7 @@ set -eu
 
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 VERSION=${VERSION:-$(sed -n 's/^VERSION = //p' "$ROOT/app/64rpm.pro" | head -1)}
-VERSION=${VERSION:-1.0.0}
+VERSION=${VERSION:-1.0.1}
 MACHINE=$(uname -m)
 case "$MACHINE" in
     x86_64|amd64) ARCH=x86_64 ;;

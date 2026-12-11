@@ -21,15 +21,15 @@ int main(int argc, char *argv[])
     // another charset. Do that before Qt starts so it does not warn.
     std::setlocale(LC_ALL, "");
     const char *codeset = nl_langinfo(CODESET);
-    if (codeset && std::strcmp(codeset, "UTF-8") != 0 && std::strcmp(codeset, "utf8") != 0
-        && std::setlocale(LC_ALL, "C.UTF-8")) {
+    if (codeset && std::strcmp(codeset, "UTF-8") != 0 && std::strcmp(codeset, "utf8") != 0 &&
+        std::setlocale(LC_ALL, "C.UTF-8")) {
         qputenv("LC_ALL", "C.UTF-8");
     }
 #endif
     QGuiApplication app(argc, argv);
     QCoreApplication::setOrganizationName(QStringLiteral("64RPM"));
     QCoreApplication::setApplicationName(QStringLiteral("64RPM Editor"));
-    QCoreApplication::setApplicationVersion(QStringLiteral("1.0.0"));
+    QCoreApplication::setApplicationVersion(QStringLiteral("1.0.1"));
 
     const QStringList args = QCoreApplication::arguments();
     bool buildMode = false;

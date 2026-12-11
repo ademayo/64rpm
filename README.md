@@ -22,7 +22,7 @@ albums, and compilations.
 - Linux AppImages for x86_64 and aarch64, Linux directory bundles, and a Windows
   installer plus portable bundle. CI builds all of them and the demo ROM.
 
-Status: 1.0.0. Linux AppImages for x86_64 and aarch64, Linux/Windows bundles, and
+Status: 1.0.1. Linux AppImages for x86_64 and aarch64, Linux/Windows bundles, and
 the Windows installer are produced by CI.
 
 ## Build and run
@@ -50,7 +50,7 @@ make app
 - `docs/PLUGIN_ABI.md`: writing app and visualizer plugins.
 - `docs/ROM_UI_DESIGN.md`: runtime UI design brief, screen specs, and handoff.
 - `docs/design/`: artwork-led concept frames for the ROM runtime.
-- `docs/RELEASE_NOTES.md`: 1.0.0 highlights, requirements, and known limits.
+- `docs/RELEASE_NOTES.md`: 1.0.1 highlights, requirements, and known limits.
 - `docs/PLAN.md`: architecture, manifest format, and milestone history.
 
 64RPM. Source prefix: `RPM64_`. Licensed under MIT.
