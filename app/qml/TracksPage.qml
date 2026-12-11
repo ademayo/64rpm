@@ -40,14 +40,14 @@ Item {
         id: addTracksDialog
         title: "Add Audio Tracks"
         fileMode: FileDialog.OpenFiles
-        nameFilters: ["Audio (*.wav *.flac *.mp3 *.ogg)"]
+        nameFilters: [backend.audioFilters]
         onAccepted: backend.importTracks(selectedFiles)
     }
 
     FileDialog {
         id: audioDialog
         title: "Choose Track Audio"
-        nameFilters: ["Audio (*.wav *.flac *.mp3 *.ogg)"]
+        nameFilters: [backend.audioFilters]
         onAccepted: backend.importAudio(selectedFile)
     }
 

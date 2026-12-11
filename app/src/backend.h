@@ -84,6 +84,7 @@ class Backend : public QObject {
     Q_PROPERTY(QString log READ log NOTIFY logChanged)
     Q_PROPERTY(QString statusMessage READ statusMessage NOTIFY statusMessageChanged)
     Q_PROPERTY(QString lastRom READ lastRom NOTIFY lastRomChanged)
+    Q_PROPERTY(QString audioFilters READ audioFilters CONSTANT)
 
   public:
     explicit Backend(QObject *parent = nullptr);
@@ -245,6 +246,7 @@ class Backend : public QObject {
     {
         return m_lastRom;
     }
+    QString audioFilters() const;
 
   public slots:
     void setDarkMode(bool value);
@@ -316,7 +318,7 @@ class Backend : public QObject {
     QString importFile(const QString &src, const QString &subdir, const QString &base);
     QString importAudioFile(const QString &src);
     static QString wavDuration(const QString &path);
-    static bool wavInfo(const QString &path, double *seconds, int *rate, int *channels);
+    static bool wavInfo(const QString &path, double *seconds, int *rate, int *channels, int *bits = nullptr);
     void loadSettings();
     void appendLog(const QString &text);
     void finishBuild(bool success);

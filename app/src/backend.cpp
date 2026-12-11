@@ -93,6 +93,60 @@ struct AudioTags {
 
 static AudioTags readAudioTags(const QString &path);
 
+// Formats the editor can hand to ffmpeg for decoding. pack.py only accepts
+// WAV, so every import lands in the project as a WAV.
+static const QStringList &audioExtensions()
+{
+    static const QStringList exts = {
+        QStringLiteral("wav"),
+        QStringLiteral("flac"),
+        QStringLiteral("mp3"),
+        QStringLiteral("ogg"),
+        QStringLiteral("oga"),
+        QStringLiteral("opus"),
+        QStringLiteral("m4a"),
+        QStringLiteral("aac"),
+        QStringLiteral("aiff"),
+        QStringLiteral("aif"),
+        QStringLiteral("wma"),
+        QStringLiteral("alac"),
+        QStringLiteral("ape"),
+        QStringLiteral("wv"),
+        QStringLiteral("mka"),
+        QStringLiteral("mp2"),
+    };
+    return exts;
+}
+
+static bool isAudioFile(const QString &path)
+{
+    return audioExtensions().contains(QFileInfo(path).suffix().toLower());
+}
+
+// QML can hand a list<url> to a QVariantList parameter with each URL nested in
+// another QVariant (seen with Qt 6.8's quick dialogs), so unwrap before use.
+static QString localPathFromVariant(const QVariant &value)
+{
+    QVariant v = value;
+    while (v.metaType().id() == QMetaType::QVariant)
+        v = v.value<QVariant>();
+    const QUrl url = v.toUrl();
+    if (url.isLocalFile()) return url.toLocalFile();
+    const QString text = v.toString();
+    const QUrl fromText(text);
+    return fromText.isLocalFile() ? fromText.toLocalFile() : text;
+}
+
+QString Backend::audioFilters() const
+{
+    QStringList patterns;
+    for (const QString &ext : audioExtensions()) {
+        patterns << QStringLiteral("*.") + ext;
+        patterns << QStringLiteral("*.") + ext.toUpper();
+    }
+    return QStringLiteral("Audio (%1)").arg(patterns.join(QLatin1Char(' ')));
+}
+
 Backend::Backend(QObject *parent)
     : QObject(parent), m_model(new TrackListModel(&m_project, this)), m_build(new QProcess(this))
 {
@@ -858,8 +912,12 @@ QString Backend::importAudioFile(const QString &src)
 {
     const QFileInfo fi(src);
     const QString base = fi.completeBaseName();
-    if (fi.suffix().compare(QStringLiteral("wav"), Qt::CaseInsensitive) == 0)
-        return importFile(src, QStringLiteral("audio"), base);
+    if (fi.suffix().compare(QStringLiteral("wav"), Qt::CaseInsensitive) == 0) {
+        // pack.py only analyzes 8/16-bit PCM WAV, so anything else is decoded.
+        int bits = 0;
+        if (wavInfo(src, nullptr, nullptr, nullptr, &bits) && (bits == 8 || bits == 16))
+            return importFile(src, QStringLiteral("audio"), base);
+    }
 
     QTemporaryFile tmp(QDir::tempPath() + QStringLiteral("/rpm64-XXXXXX.wav"));
     if (!tmp.open()) return QString();
@@ -877,11 +935,14 @@ QString Backend::importAudioFile(const QString &src)
               QStringLiteral("48000"),
               QStringLiteral("-ac"),
               QStringLiteral("2"),
+              QStringLiteral("-c:a"),
+              QStringLiteral("pcm_s16le"),
               tmpPath});
     const bool ok = ff.waitForStarted(3000) && ff.waitForFinished(180000) &&
                     ff.exitStatus() == QProcess::NormalExit && ff.exitCode() == 0;
     if (!ok) {
-        fail(QStringLiteral("FFmpeg could not decode %1. Install ffmpeg or use a WAV.\n%2")
+        fail(QStringLiteral("FFmpeg could not decode %1. Install ffmpeg, or use a "
+                            "16-bit PCM WAV.\n%2")
                  .arg(fi.fileName(), QString::fromLocal8Bit(ff.readAllStandardError())));
         QFile::remove(tmpPath);
         return QString();
@@ -963,30 +1024,24 @@ int Backend::importPaths(const QVariantList &files)
         AudioTags tags;
     };
     QList<Item> items;
-    const QStringList filters = {
-        QStringLiteral("*.wav"),
-        QStringLiteral("*.WAV"),
-        QStringLiteral("*.flac"),
-        QStringLiteral("*.FLAC"),
-        QStringLiteral("*.mp3"),
-        QStringLiteral("*.MP3"),
-        QStringLiteral("*.ogg"),
-        QStringLiteral("*.OGG"),
-    };
     for (const QVariant &v : files) {
-        const QUrl url = v.toUrl();
-        const QString path = url.isLocalFile() ? url.toLocalFile() : v.toString();
+        const QString path = localPathFromVariant(v);
         if (path.isEmpty()) continue;
         const QFileInfo fi(path);
         if (fi.isDir()) {
-            QDirIterator it(path, filters, QDir::Files, QDirIterator::Subdirectories);
+            QDirIterator it(path, QDir::Files, QDirIterator::Subdirectories);
             while (it.hasNext()) {
                 const QString f = it.next();
-                items.append({f, readAudioTags(f)});
+                if (isAudioFile(f)) items.append({f, readAudioTags(f)});
             }
-        } else if (fi.isFile()) {
+        } else if (fi.isFile() && isAudioFile(path)) {
             items.append({path, readAudioTags(path)});
         }
+    }
+    if (items.isEmpty()) {
+        fail(QStringLiteral("No supported audio files found. Supported: %1")
+                 .arg(audioExtensions().join(QStringLiteral(", "))));
+        return 0;
     }
     std::sort(items.begin(), items.end(), [](const Item &a, const Item &b) {
         const int at = a.tags.track > 0 ? a.tags.track : 9999;
@@ -1276,8 +1331,7 @@ void Backend::addExtraAssets(int index, const QVariantList &files)
     if (id.isEmpty()) id = QStringLiteral("plugin%1").arg(index + 1);
     int added = 0;
     for (const QVariant &v : files) {
-        const QUrl url = v.toUrl();
-        const QString src = url.isLocalFile() ? url.toLocalFile() : v.toString();
+        const QString src = localPathFromVariant(v);
         if (src.isEmpty()) continue;
         const QString rel = importFile(
             src, QStringLiteral("extras/%1_assets").arg(id), QFileInfo(src).completeBaseName());
@@ -1610,7 +1664,7 @@ void Backend::appendLog(const QString &text)
     emit logChanged();
 }
 
-bool Backend::wavInfo(const QString &path, double *seconds, int *rate, int *channels)
+bool Backend::wavInfo(const QString &path, double *seconds, int *rate, int *channels, int *bits)
 {
     QFile f(path);
     if (!f.open(QIODevice::ReadOnly)) return false;
@@ -1624,7 +1678,7 @@ bool Backend::wavInfo(const QString &path, double *seconds, int *rate, int *chan
     if (in.readRawData(wave, 4) != 4 || memcmp(wave, "WAVE", 4) != 0) return false;
 
     quint32 byteRate = 0, dataSize = 0;
-    quint16 channelCount = 0;
+    quint16 channelCount = 0, sampleBits = 0;
     quint32 sampleRate = 0;
     while (!in.atEnd()) {
         char id[4];
@@ -1634,6 +1688,7 @@ bool Backend::wavInfo(const QString &path, double *seconds, int *rate, int *chan
         if (memcmp(id, "fmt ", 4) == 0) {
             quint16 format = 0, bits = 0, align = 0;
             in >> format >> channelCount >> sampleRate >> byteRate >> align >> bits;
+            sampleBits = bits;
             if (size > 16) f.seek(f.pos() + size - 16);
         } else if (memcmp(id, "data", 4) == 0) {
             dataSize = size;
@@ -1646,6 +1701,7 @@ bool Backend::wavInfo(const QString &path, double *seconds, int *rate, int *chan
     if (seconds) *seconds = double(dataSize) / double(byteRate);
     if (rate) *rate = int(sampleRate);
     if (channels) *channels = int(channelCount);
+    if (bits) *bits = int(sampleBits);
     return true;
 }
 

@@ -7,16 +7,16 @@ with Qt 6 Quick/QML, the runtime uses libdragon, and builds run inside Docker.
 
 Release artifacts:
 
-- `64rpm-1.0.0-x86_64.AppImage` for Linux x86_64.
-- `64rpm-1.0.0-aarch64.AppImage` for Linux ARM64.
-- `64rpm-1.0.0-windows-x86_64-setup.exe` for Windows.
+- `64rpm-1.0.1-x86_64.AppImage` for Linux x86_64.
+- `64rpm-1.0.1-aarch64.AppImage` for Linux ARM64.
+- `64rpm-1.0.1-windows-x86_64-setup.exe` for Windows.
 - Portable Linux and Windows bundles as an alternative.
 
 AppImages carry their own Qt runtime. Mark the file executable and run it:
 
 ```sh
-chmod +x 64rpm-1.0.0-x86_64.AppImage
-./64rpm-1.0.0-x86_64.AppImage
+chmod +x 64rpm-1.0.1-x86_64.AppImage
+./64rpm-1.0.1-x86_64.AppImage
 ```
 
 For local builds:
@@ -71,9 +71,10 @@ details.
 
 ### Tracks page
 
-- Add individual WAV, FLAC, MP3, or OGG files, or choose a whole folder. You can
-  also drop files or folders onto the page. Non-WAV files are decoded to WAV with
-  host `ffmpeg`.
+- Add individual WAV, FLAC, MP3, OGG, Opus, M4A/AAC, AIFF, or WMA files, or
+  choose a whole folder. You can also drop files or folders onto the page.
+  Non-WAV files are decoded to WAV with host `ffmpeg`; the ROM build encodes
+  them to Opus.
 - Existing ID3/Vorbis tags fill track titles. Empty artist and genre fields are
   filled from the first tagged track. A default release title or year is replaced
   by the album title or date when available. Track numbers order folder imports.

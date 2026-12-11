@@ -31,7 +31,8 @@ make -j"$(nproc)"
 ```
 
 The app stores settings with `QSettings`: source root, Docker image, Ares command,
-last project, and theme. Audio import accepts WAV directly. FLAC, MP3, and OGG are
+last project, and theme. Audio import accepts 8/16-bit PCM WAV directly.
+FLAC, MP3, OGG, Opus, M4A/AAC, AIFF, WMA, and the other listed formats are
 decoded to a temporary WAV with host `ffmpeg`. Preview uses
 `ffplay -nodisp -autoexit`.
 
